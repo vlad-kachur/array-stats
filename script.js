@@ -1,33 +1,33 @@
 const numbers = [3, -2, 0, 7, -5, 0, 4];
 
-// Снимок исходного массива, чтобы потом проверить, что он не изменился
+// Знімок вихідного масиву, щоб потім перевірити, що він не змінився
 const snapshot = [...numbers];
 
-// Подсчёт положительных, отрицательных чисел и нулей
+// Підрахунок додатних, від'ємних чисел і нулів
 const positiveCount = numbers.filter((n) => n > 0).length;
 const negativeCount = numbers.filter((n) => n < 0).length;
 const zeroCount = numbers.filter((n) => n === 0).length;
 
-// Новый массив квадратов только положительных чисел.
-// filter и map не меняют исходный массив, а возвращают новый.
+// Новий масив квадратів лише додатних чисел.
+// filter і map не змінюють вихідний масив, а повертають новий.
 const positiveSquares = numbers
     .filter((n) => n > 0)
     .map((n) => n * n);
 
-// Проверка: исходный массив остался без изменений
+// Перевірка: вихідний масив залишився без змін
 const isUnchanged =
     numbers.length === snapshot.length &&
     numbers.every((n, i) => n === snapshot[i]);
 
-// Вывод в консоль
-console.log('Исходный массив:', numbers);
-console.log('Положительных:', positiveCount);
-console.log('Отрицательных:', negativeCount);
-console.log('Нулей:', zeroCount);
-console.log('Квадраты положительных:', positiveSquares);
-console.log('Исходный массив не изменился:', isUnchanged);
+// Виведення в консоль
+console.log('Вихідний масив:', numbers);
+console.log('Додатних:', positiveCount);
+console.log("Від'ємних:", negativeCount);
+console.log('Нулів:', zeroCount);
+console.log('Квадрати додатних:', positiveSquares);
+console.log('Вихідний масив не змінився:', isUnchanged);
 
-// Вывод на страницу
+// Виведення на сторінку
 const show = (id, value) => {
     document.getElementById(id).textContent = value;
 };
@@ -38,4 +38,4 @@ show('negative', negativeCount);
 show('zero', zeroCount);
 show('squares', `[${positiveSquares.join(', ')}]`);
 show('source-after', `[${numbers.join(', ')}]`);
-show('unchanged', isUnchanged ? 'да ✅' : 'нет ❌');
+show('unchanged', isUnchanged ? 'так ✅' : 'ні ❌');
